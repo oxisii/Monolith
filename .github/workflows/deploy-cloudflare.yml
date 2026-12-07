@@ -161,16 +161,19 @@ jobs:
       - name: Post-deploy health check
         if: ${{ !inputs.skip_client }}
         run: |
+          # Pages serves the SPA/static assets; API routes live on the Workers backend.
           BASE="${PAGES_URL:-https://monolith-client.pages.dev}"
           fail=0
-          for path in / /robots.txt /sitemap.xml /rss.xml /api/health /api/friends; do
+          for path in / /robots.txt /sitemap.xml /rss.xml; do
             code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "${BASE}${path}")"
             echo "${code} ${BASE}${path}"
             case "${code}" in 2*|3*) ;; *) fail=1 ;; esac
           done
           if [ -n "${WORKERS_URL}" ]; then
-            code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "${WORKERS_URL}/api/health")"
-            echo "${code} ${WORKERS_URL}/api/health"
-            case "${code}" in 2*|3*) ;; *) fail=1 ;; esac
+            for path in /api/health /api/friends; do
+              code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "${WORKERS_URL}${path}")"
+              echo "${code} ${WORKERS_URL}${path}"
+              case "${code}" in 2*|3*) ;; *) fail=1 ;; esac
+            done
           fi
           exit "${fail}"
