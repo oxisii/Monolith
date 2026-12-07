@@ -20,7 +20,7 @@ CLOUDFLARE_ZONE_ID = ""
 [[d1_databases]]
 binding = "DB"
 database_name = "monolith-db"
-database_id = "260856eb-760d-4a36-aad7-31f8aa1291e9"
+database_id = "110f8c43-9418-4981-8321-2c56e28e22f1"
 migrations_dir = "src/migrations"
 
 # R2 存储桶绑定
