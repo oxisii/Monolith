@@ -37,6 +37,7 @@ bucket_name = "monolith-assets"
 binding = "AE"
 dataset = "monolith_analytics"
 
-# 定时触发器 (每 1 分钟执行一次)
-[triggers]
-crons = ["* * * * *"]
+# 定时触发器：OXI SI 免费计划 Cron 已满（上限 5），部署时无法再挂 schedules。
+# 需要定时任务时先腾出账号 Cron 名额，再恢复下面配置。
+# [triggers]
+# crons = ["* * * * *"]
